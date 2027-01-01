@@ -21,6 +21,13 @@ Tudo é 3D de verdade e procedural, sem recorte/billboard 2D:
   galope espectral e porco-do-mato em 3D, névoa de partículas, chuva de
   tesouros.
 
+- **Refino visual**: iluminação cinematográfica (sol + luz de contorno +
+  preenchimento, sombras suaves, tone mapping ACES com exposição e grade de
+  cor por fase), céu com brilho do sol, vegetação balançando ao vento,
+  partículas de impacto/morte, anéis de choque, trilhas nos projéteis,
+  câmera suave com look-ahead, UI de vidro com vinheta e qualidade gráfica
+  adaptativa (Automática/Alta/Econômica) para rodar bem no celular.
+
 - Jogue: https://houzado.github.io/lendas-do-sertao-3d/
 - Versão 2D original: https://houzado.github.io/lendas-do-sertao/
 - Controles: WASD/setas ou joystick touch; armas atacam sozinhas.
