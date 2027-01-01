@@ -1,33 +1,69 @@
 # Lendas do Sertão 3D
 
-Segunda versão do **Lendas do Sertão Bullet Heaven**, agora em 3D (Three.js):
-mesmos 6 heróis do folclore, 12 inimigos, 4 chefes, 5 fases, armas com
-evoluções e mapa quase infinito.
-
-Tudo é 3D de verdade e procedural, sem recorte/billboard 2D:
-
-- **Cenário**: terreno com relevo e textura gerada por fase,
-  árvores/vegetação e objetos modelados com volume (instanciados), céu em
-  gradiente, horizonte, partículas e iluminação próprios de cada fase —
-  Mata Fechada, Encontro das Águas, Encruzilhada à Meia-Noite, Sertão
-  Encantado e Caverna da Cuca.
-- **Personagens**: modelos low-poly com volume e animação de membros
-  (andar, pular, nadar, galopar, rastejar, flutuar), mantendo a identidade
-  de cada lenda — gorro e cachimbo do Saci (uma perna só), cabelo de fogo
-  e pés virados do Curupira, lança e porquinho da Caipora, cauda da Iara,
-  Negrinho montado no cavalo, Boitatá serpente de fogo, chefes maiores.
-- **Armas**: efeitos 3D volumosos — redemoinho/furacão girando, pegadas de
-  fogo no chão, anéis musicais com notas, fogo-fátuo e serpente azul,
-  galope espectral e porco-do-mato em 3D, névoa de partículas, chuva de
-  tesouros.
-
-- **Refino visual**: iluminação cinematográfica (sol + luz de contorno +
-  preenchimento, sombras suaves, tone mapping ACES com exposição e grade de
-  cor por fase), céu com brilho do sol, vegetação balançando ao vento,
-  partículas de impacto/morte, anéis de choque, trilhas nos projéteis,
-  câmera suave com look-ahead, UI de vidro com vinheta e qualidade gráfica
-  adaptativa (Automática/Alta/Econômica) para rodar bem no celular.
+Segunda versão do **Lendas do Sertão Bullet Heaven**, em 3D (Three.js):
+6 heróis do folclore, 12 inimigos, 4 chefes, 5 fases, 9 armas + evoluções
++ união, passivas e mapa quase infinito. Sobreviva 10 minutos.
 
 - Jogue: https://houzado.github.io/lendas-do-sertao-3d/
-- Versão 2D original: https://houzado.github.io/lendas-do-sertao/
-- Controles: WASD/setas ou joystick touch; armas atacam sozinhas.
+- Versão 2D original (intacta): https://houzado.github.io/lendas-do-sertao/
+- Controles: WASD/setas, mouse arrastando ou toque e arraste em qualquer
+  lugar da tela (joystick flutuante transparente, igual ao 2D); armas
+  atacam sozinhas. P/Esc pausa, M som, 1/2/3 escolhe no level-up.
+
+## O que é 3D de verdade aqui
+
+Nada de recorte/billboard 2D: cenário, personagens e armas são objetos 3D
+procedurais com volume, animação de membros e identidade de cada lenda
+(Saci de gorro/cachimbo e **uma perna só**, Curupira de cabelo de fogo e
+pés virados, Caipora com lança e porquinho, Iara de cauda ondulante,
+Negrinho montado no cavalo, Boitatá serpente de fogo, chefes maiores).
+
+## Refino "PS4" (máximo viável em web/celular)
+
+- **Câmera estável**: offset fixo + mola criticamente amortecida no foco.
+  Sem look-ahead pela direção, sem FOV dinâmico e sem screen shake — eram
+  eles que deslocavam a câmera a cada toque/mudança no controle. FOV fixo,
+  aceleração suave do personagem.
+- **Iluminação PBR**: IBL procedural por fase (PMREM de céu/chão/sol
+  sintéticos), sol + rim + fill, sombras PCFSoft mais nítidas, ACES com
+  exposição e grade de cor por fase, god rays/flare fake, vento na
+  vegetação via shader.
+- **Materiais**: smooth shading (sem faceta de low-poly), grão fino
+  procedural em shader (albedo + rugosidade + AO aproximado), chão 1024
+  com normal map real (Sobel), roughness map e bump por fase, água física
+  com clearcoat e reflexo do ambiente, brilhos emissivos acima de 1.
+- **Qualidade adaptativa** Automática/Alta/Econômica (pixel ratio, sombra,
+  partículas, grade) medindo FPS real — o refino não pode travar o celular.
+
+## UX de bullet heaven mobile
+
+HUD mínimo e legível (safe-area, números tabulares), objetivo sempre
+visível (próximo chefe/sobrevivência), minimapa circular, indicadores de
+chefe/elite fora da tela, números de dano, pulso de XP, alerta de vida
+baixa, botão de pausa tocável, level-up com etiqueta
+(NOVA ARMA/MELHORIA/EVOLUÇÃO/UNIÃO/PASSIVA) e escolha por toque ou tecla,
+opção de texto maior, hitstop sutil em elite/chefe (sem mexer na câmera).
+
+## Assets externos: pesquisados, nenhum usado
+
+Foram verificadas fontes gratuitas com licença clara — Poly Haven (CC0:
+HDRIs, texturas PBR e modelos realistas), Kenney (CC0: kits low-poly) e
+Quaternius (CC0 na maioria dos packs: personagens/animais low-poly
+animados). Nenhum modelo externo entrou: não existe Saci/Curupira/Iara
+prontos nessas bibliotecas, modelo genérico quebraria a identidade das
+lendas e o estilo low-poly delas regrediria o visual; os props realistas
+do Poly Haven são pesados para horda no celular e destoariam dos
+personagens. O caminho foi refinar o procedural com as técnicas acima
+(IBL/PBR/normal map), que é o que aproxima do visual de console sem
+depender de download nem de licença de terceiros. Se um dia entrarem
+assets externos, serão só CC0/CC-BY com crédito aqui.
+
+## Ressalvas honestas
+
+Não é PS4/Unreal de verdade — é o teto viável em navegador de celular:
+modelos estilizados procedurais (não esculturas fotorrealistas), bloom e
+god rays são fakes aditivos (sem UnrealBloomPass/SSAO, que derrubariam o
+FPS mobile), props do cenário sem colisão, evolução direto no nível 5 sem
+exigir passiva parceira, sem baú/loja/bestiário/unlocks, balanceamento por
+simulação. Performance real é o veredito jogando no aparelho, com a
+qualidade automática segurando a queda.
