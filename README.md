@@ -34,6 +34,18 @@ Negrinho montado no cavalo, Boitatá serpente de fogo, chefes maiores).
   com clearcoat e reflexo do ambiente, brilhos emissivos acima de 1.
 - **Qualidade adaptativa** Automática/Alta/Econômica (pixel ratio, sombra,
   partículas, grade) medindo FPS real — o refino não pode travar o celular.
+- **Mais polígonos com LOD de verdade**: heróis/chefes/armas em alta
+  (esferas 22×16, membros em cápsula, pescoço/ombros/gola/orelhas/
+  sobrancelhas/dedos, barra do shorts, fivela), horda em média; props
+  próximos com geometria orgânica deslocada (copa/pedra sem cara de bola
+  lisa), raízes, copa e arbustos mais cheios, grama mais densa; longe,
+  horizonte e nuvens em LOD baixo, e a qualidade Econômica derruba os
+  props para o LOD baixo também. Terreno 96×96 com micro-relevo visual,
+  cor por vértice e textura repetindo mais fina perto do jogador.
+- **Saci pulando de verdade**: uma perna só (outro lado só o shorts, sem
+  joelho/coto), ciclo de salto com antecipação/agachamento, voo em arco
+  com a perna recolhida, aterrissagem com squash, sombra encolhendo no
+  ar e avanço concentrado no voo — sem deslizar com o pé no chão.
 
 ## UX de bullet heaven mobile
 
