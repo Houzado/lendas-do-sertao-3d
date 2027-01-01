@@ -12,11 +12,15 @@ Segunda versão do **Lendas do Sertão Bullet Heaven**, em 3D (Three.js):
 
 ## O que é 3D de verdade aqui
 
-Nada de recorte/billboard 2D: cenário, personagens e armas são objetos 3D
-procedurais com volume, animação de membros e identidade de cada lenda
-(Saci de gorro/cachimbo e **uma perna só**, Curupira de cabelo de fogo e
-pés virados, Caipora com lança e porquinho, Iara de cauda ondulante,
-Negrinho montado no cavalo, Boitatá serpente de fogo, chefes maiores).
+Nada de recorte/billboard 2D: cenário, inimigos, chefes e armas são
+objetos 3D procedurais com volume e animação de membros. Os **6 heróis
+são modelos 3D de verdade** gerados no Meshy a partir das artes aprovadas
+(Saci de gorro/cachimbo e **uma perna só** pulando, Curupira de cabelo de
+fogo, Caipora montada no porco-do-mato, Iara de cauda ondulante, Negrinho
+montado no cavalo com a vela na mão, Boitatá serpente de fogo),
+decimados para celular (~14–19 mil triângulos, textura 512, ~350–480 KB
+por herói, carregados sob demanda) com animação procedural no corpo todo
+(pulo/galope/ondulação/serpenteio) e foto de perfil 3D no menu.
 
 ## Refino "PS4" (máximo viável em web/celular)
 
@@ -47,6 +51,19 @@ Negrinho montado no cavalo, Boitatá serpente de fogo, chefes maiores).
   com a perna recolhida, aterrissagem com squash, sombra encolhendo no
   ar e avanço concentrado no voo — sem deslizar com o pé no chão.
 
+## Adaptação ao visual Meshy (ciclos testar→corrigir)
+
+O jogo foi adaptado aos modelos novos, não só colado: heróis maiores com
+anel dourado sob o jogador, câmera mais perto (offset fixo, sem
+deslocamento), material Meshy fosco/vibrante com brilho próprio, luz e
+exposição mais quentes em todas as fases, chão/props mais saturados
+(mata/águas clareados, overlay reduzido), inimigos clareados e
+proporcionais, efeitos de arma mais saturados/legíveis e UI quente com
+perfis 3D maiores no menu. Testado em ciclos com screenshots desktop e
+mobile (menu + jogo), sem erros de console; o arquivo único
+`lendas-do-sertao-3d.html` embute Three.js + GLBs/perfis (base64) e o
+`index.html` carrega só o herói escolhido de `assets/heroes/`.
+
 ## UX de bullet heaven mobile
 
 HUD mínimo e legível (safe-area, números tabulares), objetivo sempre
@@ -56,24 +73,20 @@ baixa, botão de pausa tocável, level-up com etiqueta
 (NOVA ARMA/MELHORIA/EVOLUÇÃO/UNIÃO/PASSIVA) e escolha por toque ou tecla,
 opção de texto maior, hitstop sutil em elite/chefe (sem mexer na câmera).
 
-## Assets externos: pesquisados, nenhum usado
+## Assets externos
 
-Foram verificadas fontes gratuitas com licença clara — Poly Haven (CC0:
-HDRIs, texturas PBR e modelos realistas), Kenney (CC0: kits low-poly) e
-Quaternius (CC0 na maioria dos packs: personagens/animais low-poly
-animados). Nenhum modelo externo entrou: não existe Saci/Curupira/Iara
-prontos nessas bibliotecas, modelo genérico quebraria a identidade das
-lendas e o estilo low-poly delas regrediria o visual; os props realistas
-do Poly Haven são pesados para horda no celular e destoariam dos
-personagens. O caminho foi refinar o procedural com as técnicas acima
-(IBL/PBR/normal map), que é o que aproxima do visual de console sem
-depender de download nem de licença de terceiros. Se um dia entrarem
-assets externos, serão só CC0/CC-BY com crédito aqui.
+Heróis gerados com **Meshy** (image-to-3D a partir de artes originais do
+projeto), sob licença **CC BY 4.0** — crédito: Meshy. Arquivos em
+`assets/heroes/*.glb` (decimados) e perfis em `assets/perfis/*.webp`.
+Também foram pesquisadas Poly Haven/Kenney/Quaternius (CC0), mas não há
+Saci/Curupira/Iara prontos nelas; cenário/inimigos/chefes/armas seguem
+procedurais refinados com IBL/PBR/normal map.
 
 ## Ressalvas honestas
 
 Não é PS4/Unreal de verdade — é o teto viável em navegador de celular:
-modelos estilizados procedurais (não esculturas fotorrealistas), bloom e
+heróis Meshy estilizados sem rig (animação procedural, não mocap),
+bloom e
 god rays são fakes aditivos (sem UnrealBloomPass/SSAO, que derrubariam o
 FPS mobile), props do cenário sem colisão, evolução direto no nível 5 sem
 exigir passiva parceira, sem baú/loja/bestiário/unlocks, balanceamento por
