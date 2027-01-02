@@ -36,7 +36,7 @@ por herói, carregados sob demanda) com animação procedural no corpo todo
   procedural em shader (albedo + rugosidade + AO aproximado), chão 1024
   com normal map real (Sobel), roughness map e bump por fase, água física
   com clearcoat e reflexo do ambiente, brilhos emissivos acima de 1.
-- **Qualidade adaptativa** Automática/Alta/Econômica (pixel ratio, sombra,
+- **Qualidade adaptativa automática** (pixel ratio, sombra,
   partículas, grade) medindo FPS real — o refino não pode travar o celular.
 - **Mais polígonos com LOD de verdade**: heróis/chefes/armas em alta
   (esferas 22×16, membros em cápsula, pescoço/ombros/gola/orelhas/
@@ -71,16 +71,43 @@ visível (próximo chefe/sobrevivência), minimapa circular, indicadores de
 chefe/elite fora da tela, números de dano, pulso de XP, alerta de vida
 baixa, botão de pausa tocável, level-up com etiqueta
 (NOVA ARMA/MELHORIA/EVOLUÇÃO/UNIÃO/PASSIVA) e escolha por toque ou tecla,
-opção de texto maior, hitstop sutil em elite/chefe (sem mexer na câmera).
+hitstop sutil em elite/chefe (sem mexer na câmera).
+
+## Ajustes de gameplay (local, aguardando modelos novos)
+
+- **Colisão de cenário**: árvores, palmeiras, pedras, cactos, cercas,
+  capela/altar/poço/pilares (paredes) e água bloqueiam jogador e inimigos,
+  com deslizamento ao encostar. Iara nada na água; Espírito das Águas e
+  Boto também. O deque da lagoa continua caminhável. Flechas param em
+  tronco/parede.
+- **Dano**: ao tomar dano, o jogador fica **invencível por 1 segundo**
+  (anel pulsante sob o personagem).
+- **Caipora**: arma inicial agora é **Flecha da Caipora** (🏹, rápida e
+  perfurante); evolução **Chuva de Flechas da Mata** (leque perfurante +
+  chuva de flechas sobre a horda). União Encanto da Mata = Sinfonia das
+  Águas + Chuva de Flechas.
+- **Seleção limpa**: só personagens, fases e botão de jogar — sem título
+  nem texto explicativo. Modo de teste (`TEST_MODE`): todos os personagens
+  e fases liberados por enquanto.
 
 ## Assets externos
 
-Heróis gerados com **Meshy** (image-to-3D a partir de artes originais do
-projeto), sob licença **CC BY 4.0** — crédito: Meshy. Arquivos em
-`assets/heroes/*.glb` (decimados) e perfis em `assets/perfis/*.webp`.
-Também foram pesquisadas Poly Haven/Kenney/Quaternius (CC0), mas não há
-Saci/Curupira/Iara prontos nelas; cenário/inimigos/chefes/armas seguem
-procedurais refinados com IBL/PBR/normal map.
+**Modelos 3D animados do folclore brasileiro por Lucas Correa
+(@CorreaLucas no Sketchfab), licença CC BY** — crédito: Lucas Correa.
+31 modelos em `assets/models/*.glb` (6 heróis, inimigos, chefes e props
+de cenário: oca, açaizeiro, mandioca, guaraná), otimizados para celular
+(decimados, textura 256–512, só animação de movimento + idle).
+Heróis anteriores gerados com **Meshy** (CC BY 4.0) seguem em
+`assets/heroes/*.glb` como reserva. Armas e parte do cenário/inimigos
+seguem procedurais refinados com IBL/PBR/normal map.
+
+## Baús e bestiário
+
+Baús de power-up dourados e brilhantes (feixe de luz, anel pulsante,
+indicador no minimapa e na borda da tela) surgem durante a partida e
+sempre caem de elites/chefes: cura total, +dano, ímã de gemas, bomba,
+nível grátis ou velocidade. O **bestiário** (📖 no menu/pausa) traz
+todas as lendas do jogo com explicação completa e modelo 3D girando.
 
 ## Ressalvas honestas
 
@@ -88,7 +115,13 @@ Não é PS4/Unreal de verdade — é o teto viável em navegador de celular:
 heróis Meshy estilizados sem rig (animação procedural, não mocap),
 bloom e
 god rays são fakes aditivos (sem UnrealBloomPass/SSAO, que derrubariam o
-FPS mobile), props do cenário sem colisão, evolução direto no nível 5 sem
-exigir passiva parceira, sem baú/loja/bestiário/unlocks, balanceamento por
+FPS mobile), evolução direto no nível 5 sem
+exigir passiva parceira, sem loja/unlocks (baús de power-up e bestiário entraram), balanceamento por
 simulação. Performance real é o veredito jogando no aparelho, com a
 qualidade automática segurando a queda.
+
+## Revisão de polimento (2027-01-02)
+- Fogo, vento, névoa e água translúcidos com blending aditivo.
+- Conjuração sincronizada: herói pulsa e emite partículas ao disparar flecha/pulso/projétil.
+- Rajadas de vento no cenário (vegetação + partículas), baús brilhantes, bestiário completo.
+- Modelos 3D: Lucas Correa (Sketchfab), CC BY.
