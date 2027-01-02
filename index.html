@@ -21,7 +21,9 @@ h2{color:#ffd977;margin:14px 0 8px;font-size:19px;letter-spacing:1px}
 .card b{display:block;margin-top:4px;font-size:14px;color:#ffe9b0}
 .card span{font-size:11px;color:#bcd6a2;display:block;line-height:1.25}
 .phase{width:150px}
-.phase .face{width:100%;height:64px;border-radius:8px;font-size:38px;line-height:64px;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.face3d{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,rgba(255,233,176,.28),rgba(10,24,14,.85) 72%)}
+.face3d .spin{position:absolute;right:6px;bottom:4px;font-size:15px;opacity:.85}
+.phase{width:164px}.phase .face{width:100%;height:92px;background-size:cover;background-position:center;border-radius:8px;font-size:38px;line-height:64px;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 #start{margin-top:20px;font-family:inherit;font-size:24px;font-weight:bold;padding:14px 54px;border-radius:14px;border:3px solid #ffe9b0;background:linear-gradient(#b5791f,#7c4d08);color:#fff7dd;cursor:pointer;box-shadow:0 6px 20px #000}
 #start:hover{filter:brightness(1.15)}
 .controls{margin-top:12px;color:#a9c48d;font-size:13px;text-align:center;line-height:1.5}
@@ -200,28 +202,28 @@ const HEROES = [
  {id:'boitata', name:'Boitatá', weapon:'fogo', hp:120, speed:6.4, desc:'Fogo-Fátuo · resistente', kind:'slither', h:3.4, thumb:'assets/perfis/boitata.webp'},
 ];
 const PHASES = [
- {id:'mata', name:'Mata Fechada', icon:'🌳', grad:'linear-gradient(160deg,#7fb2d9,#2e6b2e 70%)', seed:11,
-  skyTop:0x5fa8dc, skyBot:0xe4f2c0, fog:0x6f9455, fogNear:34, fogFar:92, sun:0xfff0c0, sunI:2.5, sunOff:[16,30,8],
+ {id:'mata', thumb:'assets/fases/mata.webp', name:'Mata Fechada', icon:'🌳', grad:'linear-gradient(160deg,#7fb2d9,#2e6b2e 70%)', seed:11,
+  skyTop:0x5fa8dc, skyBot:0xe4f2c0, fog:0x6f9455, fogNear:62, fogFar:137, sun:0xfff0c0, sunI:2.5, sunOff:[16,30,8],
   hemiSky:0xcfe8ff, hemiGround:0x2e4a22, amb:.92, relief:.45, overlay:0x2e5c34, overlayOp:.20,
   cloud:0xffffff, cloudOp:.85, particle:0xd8ff9a, particleOp:.85, particleSize:.36,
   glowA:0xb6ff8a, glowAI:0, glowB:0xffd977, glowBI:0, prop:'mata', expo:1.27, rim:0xc4f0a4, grade:'linear-gradient(180deg,rgba(255,224,160,.5),rgba(50,110,60,.35) 55%,rgba(16,44,26,.6))'},
- {id:'aguas', name:'Encontro das Águas', icon:'🌊', grad:'linear-gradient(160deg,#5fb6e8,#2e9ec4 60%,#7d9a52)', seed:23,
-  skyTop:0x4fa8e0, skyBot:0xe8f6ff, fog:0x9fd0dd, fogNear:38, fogFar:105, sun:0xffffff, sunI:2.6, sunOff:[18,32,10],
+ {id:'aguas', thumb:'assets/fases/aguas.webp', name:'Encontro das Águas', icon:'🌊', grad:'linear-gradient(160deg,#5fb6e8,#2e9ec4 60%,#7d9a52)', seed:23,
+  skyTop:0x4fa8e0, skyBot:0xe8f6ff, fog:0x9fd0dd, fogNear:66, fogFar:150, sun:0xffffff, sunI:2.6, sunOff:[18,32,10],
   hemiSky:0xd8f2ff, hemiGround:0x4a6b3a, amb:1.0, relief:.3, overlay:0xbfae7d, overlayOp:.16,
   cloud:0xffffff, cloudOp:.9, particle:0xbdf3ff, particleOp:.7, particleSize:.32,
   glowA:0x6bd8ff, glowAI:0, glowB:0xb6ff8a, glowBI:0, prop:'aguas', expo:1.17, rim:0xaee6ff, grade:'linear-gradient(180deg,rgba(200,240,255,.5),rgba(50,140,180,.32) 55%,rgba(16,60,70,.55))'},
- {id:'encruzilhada', name:'Encruzilhada à Meia-Noite', icon:'🕯️', grad:'linear-gradient(160deg,#060a1c,#2a3358 65%,#4a3d2c)', seed:37,
-  skyTop:0x060a1c, skyBot:0x2a3358, fog:0x141c30, fogNear:24, fogFar:78, sun:0x9db8ff, sunI:1.35, sunOff:[-18,28,-10],
+ {id:'encruzilhada', thumb:'assets/fases/encruzilhada.webp', name:'Encruzilhada à Meia-Noite', icon:'🕯️', grad:'linear-gradient(160deg,#060a1c,#2a3358 65%,#4a3d2c)', seed:37,
+  skyTop:0x060a1c, skyBot:0x2a3358, fog:0x141c30, fogNear:52, fogFar:123, sun:0x9db8ff, sunI:1.35, sunOff:[-18,28,-10],
   hemiSky:0x8aa4d8, hemiGround:0x1c1a24, amb:.66, relief:.35, overlay:0x241c14, overlayOp:.38,
   cloud:0x39415e, cloudOp:.5, particle:0xffb36b, particleOp:.8, particleSize:.32, night:true,
   glowA:0xffa64d, glowAI:55, glowB:0xff8a3d, glowBI:38, prop:'encruzilhada', expo:1.20, rim:0x93b0ff, grade:'linear-gradient(180deg,rgba(120,150,255,.42),rgba(30,40,90,.35) 55%,rgba(8,10,30,.65))'},
- {id:'sertao', name:'Sertão Encantado', icon:'🌵', grad:'linear-gradient(160deg,#6fa8d8,#ffd9a0 55%,#c08a4e)', seed:41,
-  skyTop:0x4fa0dc, skyBot:0xffe0aa, fog:0xe3b57e, fogNear:40, fogFar:112, sun:0xffdfae, sunI:2.7, sunOff:[24,19,6],
+ {id:'sertao', thumb:'assets/fases/sertao.webp', name:'Sertão Encantado', icon:'🌵', grad:'linear-gradient(160deg,#6fa8d8,#ffd9a0 55%,#c08a4e)', seed:41,
+  skyTop:0x4fa0dc, skyBot:0xffe0aa, fog:0xe3b57e, fogNear:68, fogFar:157, sun:0xffdfae, sunI:2.7, sunOff:[24,19,6],
   hemiSky:0xffe8c8, hemiGround:0x8a5a30, amb:.95, relief:.65, overlay:0xa8743c, overlayOp:.3,
   cloud:0xfff2dd, cloudOp:.8, particle:0xffe2b0, particleOp:.4, particleSize:.44,
   glowA:0xffc94d, glowAI:0, glowB:0xff9a5c, glowBI:0, prop:'sertao', expo:1.14, rim:0xffcf96, grade:'linear-gradient(180deg,rgba(255,205,140,.6),rgba(210,140,70,.32) 55%,rgba(90,50,24,.55))'},
- {id:'caverna', name:'Caverna da Cuca', icon:'🔮', grad:'linear-gradient(160deg,#0a0614,#3c2a5e 60%,#1fb8a6)', seed:53,
-  skyTop:0x0a0614, skyBot:0x241636, fog:0x1b1229, fogNear:22, fogFar:70, sun:0xb79aff, sunI:1.05, sunOff:[-10,26,-14],
+ {id:'caverna', thumb:'assets/fases/caverna.webp', name:'Caverna da Cuca', icon:'🔮', grad:'linear-gradient(160deg,#0a0614,#3c2a5e 60%,#1fb8a6)', seed:53,
+  skyTop:0x0a0614, skyBot:0x241636, fog:0x1b1229, fogNear:50, fogFar:115, sun:0xb79aff, sunI:1.05, sunOff:[-10,26,-14],
   hemiSky:0x9b8ad8, hemiGround:0x1c1426, amb:.58, relief:.4, overlay:0x241a33, overlayOp:.4,
   cloud:0x241636, cloudOp:0, particle:0xc9a6ff, particleOp:.85, particleSize:.36,
   glowA:0x9b6bff, glowAI:60, glowB:0x2ee6c8, glowBI:45, prop:'caverna', expo:1.31, rim:0xc0a4ff, grade:'linear-gradient(180deg,rgba(170,130,255,.45),rgba(70,40,140,.35) 55%,rgba(10,24,36,.65))'},
@@ -281,9 +283,10 @@ let selHero=0, selPhase=0;
 const $=id=>document.getElementById(id);
 function buildMenu(){
   $('heroes').innerHTML=HEROES.map((h,i)=>`<div class="card ${i==selHero?'sel':''}" data-h="${i}">
-    <div class="face" style="background-image:url('${assetURL('perfil-'+h.id,h.thumb||'')}')"></div><b>${h.name}</b><span>${h.desc}</span></div>`).join('');
+    <div class="face face3d" data-preview="${h.id}" ><span class="spin">⟳</span></div><b>${h.name}</b><span>${h.desc}</span></div>`).join('');
   $('phases').innerHTML=PHASES.map((p,i)=>`<div class="card phase ${i==selPhase?'sel':''}" data-p="${i}">
-    <div class="face" style="background:${p.grad}">${p.icon}</div><b>${p.name}</b></div>`).join('');
+    <div class="face" style="background-image:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.45)),url('${assetURL('fase-'+p.id,p.thumb||'')}')"></div><b>${p.icon} ${p.name}</b></div>`).join('');
+  if(window.__menuPreview) window.__menuPreview.refresh();
   document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{selHero=+e.dataset.h;buildMenu();preloadHero(HEROES[selHero].id);});
   document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{selPhase=+e.dataset.p;buildMenu();});
 }
@@ -323,7 +326,7 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 const hemi=new THREE.HemisphereLight(0xffffff,0x334422,.9); scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,1.6);
 sun.castShadow=true; sun.shadow.mapSize.set(innerWidth<820?1024:2048,innerWidth<820?1024:2048);
-sun.shadow.camera.left=-31;sun.shadow.camera.right=31;sun.shadow.camera.top=31;sun.shadow.camera.bottom=-31;
+sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;
 sun.shadow.camera.near=4; sun.shadow.camera.far=95; sun.shadow.bias=-0.00025; sun.shadow.normalBias=.28; sun.shadow.radius=2.2;
 scene.add(sun); scene.add(sun.target);
 // luz de contorno (rim) oposta ao sol + preenchimento suave: separa os
@@ -798,7 +801,7 @@ function animChar(rig,dt,speed,t){
   const moving=speed>.15;
   // Saci: ciclo de salto próprio (não é andar) — frequência pelo tamanho do salto
   if(rig.kind=='hop') rig.phase+=dt*6.2832*(moving?Math.min(3.0,Math.max(1.8,speed/2.9)):.85);
-  else rig.phase+=dt*(moving?3.2+speed*1.15:1.6);
+  else rig.phase+=dt*(moving?(rig.kind=='gallop'?6.5+speed*.55:rig.kind=='walk'?5.5+speed*.7:3.2+speed*1.15):1.8);
   const ph=rig.phase, sw=Math.sin(ph), sw2=Math.sin(ph+Math.PI);
   const P=rig.parts, amp=moving?1:.18;
   if(rig.meshy){ // modelo Meshy (malha única, sem rig): animação procedural no corpo todo
@@ -814,14 +817,15 @@ function animChar(rig,dt,speed,t){
         rig.blob.scale.set(sh,sh,1); rig.blob.material.opacity=.20*(1-Math.min(.5,bob*.62)); }
     }
     else if(rig.kind=='gallop'){ // Caipora no porco / Negrinho no cavalo: galope
-      bob=Math.abs(Math.sin(ph))*.20*amp; lean=Math.sin(ph)*.10*amp; roll=Math.sin(ph*2)*.025*amp; }
+      bob=Math.abs(Math.sin(ph))*.34*amp; lean=Math.sin(ph)*.16*amp; roll=Math.sin(ph*2)*.025*amp; }
     else if(rig.kind=='swim'){ // Iara: ondulação
-      bob=.12+Math.sin(t*2.6+ph)*.10; lean=.16+Math.sin(ph)*.06; yaw=Math.sin(ph*1.15)*.20; roll=Math.sin(ph)*.08; }
+      bob=.18+Math.sin(t*2.6+ph)*.16; lean=.16+Math.sin(ph)*.06; yaw=Math.sin(ph*1.15)*.20; roll=Math.sin(ph)*.08; }
     else if(rig.kind=='slither'){ // Boitatá: serpenteando
       bob=.05+Math.sin(t*3+ph)*.05; yaw=Math.sin(ph*1.3)*.30; roll=Math.sin(ph*1.3)*.07;
       squash=1+Math.sin(ph*2.6)*.03*amp; }
     else { // Curupira: caminhada com balanço
-      bob=Math.abs(Math.cos(ph))*.10*amp; lean=moving?.12:.03; roll=Math.sin(ph)*.07*amp; yaw=Math.sin(ph)*.05*amp; }
+      bob=Math.abs(Math.cos(ph))*.20*amp; lean=moving?.20:.03; roll=Math.sin(ph)*.11*amp; yaw=Math.sin(ph)*.05*amp; }
+    if(rig.uniforms){ rig.uniforms.uPhase.value=ph; rig.uniforms.uAmp.value=0; }
     if(rig.inner){ rig.inner.position.y=bob; rig.inner.rotation.set(lean,yaw,roll);
       const xz=1+(1-squash)*.7; rig.inner.scale.set(xz,squash,xz); }
     return;
@@ -1157,12 +1161,63 @@ function preloadHero(id){
   })().catch(e=>{ console.warn('herói Meshy falhou',id,e); delete heroCache[id]; return null; });
   return heroCache[id];
 }
+// Rig procedural por deformação de vértice (malha única Meshy, sem ossos):
+// cada tipo de corpo dobra/swinga as regiões certas — perna do Saci, pernas
+// alternadas do Curupira, patas dianteiras/traseiras no galope, cauda da
+// Iara ondulando e corpo da Boitatá serpenteando. Legível de longe.
+const KIND_ID={hop:0,walk:1,gallop:2,swim:3,slither:4};
+function applyRigShader(mat,kind){
+  const uniforms={uPhase:{value:0},uAmp:{value:.4},uKind:{value:KIND_ID[kind]??1}};
+  mat.onBeforeCompile=sh=>{
+    Object.assign(sh.uniforms,uniforms);
+    sh.vertexShader='uniform float uPhase;uniform float uAmp;uniform int uKind;\n'+
+      sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      {
+        float h=clamp((position.y+1.0)*0.5,0.0,1.0);
+        float ph=uPhase; float a=uAmp;
+        float low=smoothstep(0.52,0.02,h);          // pernas/patas/cauda
+        float high=smoothstep(0.45,1.0,h);          // tronco/cabeça/braços
+        if(uKind==0){ // Saci: perna única recolhe/estica, braços abertos balançam
+          transformed.z+=sin(ph)*0.30*a*low;
+          transformed.y+=max(0.0,sin(ph+1.2))*0.10*a*low;
+          transformed.x+=sin(ph)*0.16*a*high*sign(position.x==0.0?1.0:position.x);
+          transformed.z+=cos(ph)*0.10*a*high;
+        } else if(uKind==1){ // Curupira: corrida, pernas e braços alternados
+          float side=step(0.0,position.x)*3.14159;
+          transformed.z+=sin(ph+side)*0.34*a*low;
+          transformed.y+=max(0.0,cos(ph+side))*0.12*a*low;
+          transformed.z+=sin(ph+3.14159-side)*0.22*a*high;
+          float tw=sin(ph)*0.14*a*high;
+          transformed.x+=tw*position.z; transformed.z-=tw*position.x;
+        } else if(uKind==2){ // galope: patas da frente e de trás em fases opostas
+          float fb=step(0.0,position.z)*3.14159;
+          transformed.z+=sin(ph+fb)*0.26*a*low;
+          transformed.y+=max(0.0,sin(ph+fb+1.0))*0.14*a*low;
+          transformed.y+=sin(ph)*0.07*a*sin(h*3.14159); // arco da coluna
+          transformed.z+=sin(ph-0.6)*0.08*a*high;       // cavaleiro acompanha
+        } else if(uKind==3){ // Iara: cauda ondula em onda, tronco nada
+          float tail=smoothstep(0.62,0.0,h);
+          transformed.x+=sin(ph-h*5.0)*0.34*a*tail;
+          transformed.z+=cos(ph-h*5.0)*0.10*a*tail;
+          transformed.x+=sin(ph)*0.10*a*high;
+          transformed.z+=sin(ph+1.57)*0.14*a*high;
+        } else { // Boitatá: serpenteando pelo comprimento do corpo
+          transformed.x+=sin(ph-position.z*2.6)*0.22*a;
+          transformed.y+=max(0.0,sin(ph-position.z*2.6+1.57))*0.08*a;
+          transformed.x+=sin(ph)*0.10*a*high;
+        }
+      }`);
+  };
+  mat.customProgramCacheKey=()=>'rig'+kind;
+  return uniforms;
+}
 async function makeHeroRig(hero){
   const mesh=await preloadHero(hero.id);
   if(!mesh) return makeChar(hero.id,2.35); // fallback procedural
   const grp=new THREE.Group(), inner=new THREE.Group(); inner.name='inner'; grp.add(inner);
   const wrap=new THREE.Group();
   const clone=mesh.clone(); clone.material=mesh.material.clone();
+  const rigUniforms=applyRigShader(clone.material,hero.kind);
   // modelo Meshy: altura ~1,9 centrada na origem -> escala p/ altura do herói, pés no chão
   const s=hero.h/1.9; wrap.scale.setScalar(s); wrap.position.y=hero.h/2;
   wrap.add(clone); inner.add(wrap);
@@ -1171,7 +1226,7 @@ async function makeHeroRig(hero){
     new THREE.MeshBasicMaterial({color:0xffd977,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide}));
   ring.rotation.x=-Math.PI/2; ring.position.y=.06; ring.name='heroRing'; grp.add(ring);
   return {grp,inner,blob,kind:hero.kind,phase:Math.random()*6.28,h:hero.h,meshy:true,
-    mats:{std:clone.material},parts:{},segments:[],id:hero.id,hopPush:1,scale:1};
+    mats:{std:clone.material},parts:{},segments:[],id:hero.id,hopPush:1,scale:1,uniforms:rigUniforms};
 }
 buildMenu(); preloadHero(HEROES[selHero].id);
 
@@ -2391,7 +2446,7 @@ function endGame(win){
 
 // ---------- loop principal ----------
 const clock=new THREE.Clock();
-function animate(){
+function animate(){ if(window.__freeze){requestAnimationFrame(animate);return;}
   requestAnimationFrame(animate);
   const rawDt=Math.min(clock.getDelta(),.05);
   let dt=rawDt;
@@ -2517,8 +2572,8 @@ function animate(){
       v[ax]=(v[ax]-omega*temp)*ex;
       f[ax]=target+(delta+temp)*ex;
     }
-    camera.position.set(f.x,f.y+14.8,f.z+11.8);
-    camera.lookAt(f.x,f.y,f.z-1.2);
+    camera.position.set(f.x,f.y+34,f.z+25); // câmera bem afastada tipo 2D: vê hordas de longe
+    camera.lookAt(f.x,f.y,f.z-4.0);
     updateEnv(p.x,p.z,G.state=='play'?dt:dt*.35);
   } else {
     if(!envPhase) buildEnv(PHASES[0]);
@@ -2532,6 +2587,68 @@ function animate(){
 $('quality').onchange=e=>{ const v=e.target.value; QUALITY.mode=v;
   QUALITY.tier=v=='alta'?0:v=='eco'?2:(IS_MOBILE?1:0); QUALITY.apply(); };
 QUALITY.apply();
+
+// ---------- seleção: modelos 3D girando nos cards ----------
+window.__menuPreview=(()=>{
+  const cv=document.createElement('canvas');
+  cv.style.cssText='position:fixed;inset:0;z-index:21;pointer-events:none;display:none';
+  document.body.appendChild(cv);
+  const pr=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  pr.setPixelRatio(1);
+  pr.outputColorSpace=THREE.SRGBColorSpace; pr.toneMapping=THREE.ACESFilmicToneMapping;
+  pr.toneMappingExposure=1.25;
+  const items={}; let loading=false;
+  async function ensure(){
+    if(loading) return; loading=true;
+    for(const h of HEROES){
+      if(items[h.id]) continue;
+      const mesh=await preloadHero(h.id); if(!mesh) continue;
+      const sc=new THREE.Scene();
+      sc.add(new THREE.HemisphereLight(0xfff2d8,0x2e4a22,1.15));
+      const key=new THREE.DirectionalLight(0xffe9b0,2.2); key.position.set(3,5,4); sc.add(key);
+      const rim2=new THREE.DirectionalLight(0xaee6ff,1.1); rim2.position.set(-4,3,-4); sc.add(rim2);
+      const clone=mesh.clone(); clone.material=mesh.material.clone();
+      const uniforms=applyRigShader(clone.material,h.kind);
+      const grp=new THREE.Group(); grp.add(clone); sc.add(grp);
+      // disco dourado sob o modelo
+      const disc=new THREE.Mesh(new THREE.CircleGeometry(.78,36),
+        new THREE.MeshBasicMaterial({color:0xffd977,transparent:true,opacity:.30}));
+      disc.rotation.x=-Math.PI/2; disc.position.y=-1.02; sc.add(disc);
+      const cam=new THREE.PerspectiveCamera(34,1,.1,50); cam.position.set(0,.35,3.55); cam.lookAt(0,-.05,0);
+      items[h.id]={sc,grp,cam,uniforms,kind:h.kind,phase:Math.random()*6};
+    }
+  }
+  function frame(t){
+    const menu=$('menu'), open=menu&&menu.style.display!='none'&&getComputedStyle(menu).display!='none';
+    cv.style.display=open?'block':'none';
+    if(open){
+      ensure();
+      const W=innerWidth,H=innerHeight;
+      if(cv.width!=W*pr.getPixelRatio()|0){ pr.setSize(W,H,false); cv.style.width=W+'px'; cv.style.height=H+'px'; }
+      pr.setScissorTest(true); pr.setClearColor(0x000000,0); pr.clear();
+      document.querySelectorAll('[data-preview]').forEach(el=>{
+        const it=items[el.dataset.preview]; if(!it) return;
+        const r=el.getBoundingClientRect();
+        if(r.bottom<0||r.top>H||r.width<10) return;
+        const y=H-r.bottom;
+        pr.setViewport(r.left,y,r.width,r.height);
+        pr.setScissor(r.left,y,r.width,r.height);
+        it.grp.rotation.y=window.__previewHold?window.__previewHold.rot:t*.0011+it.phase;
+        it.grp.position.y=Math.sin(t*.002+it.phase)*.07;
+        it.uniforms.uPhase.value=window.__previewHold?window.__previewHold.phase:t*.004+it.phase;
+        it.uniforms.uAmp.value=0;
+        it.cam.aspect=r.width/r.height; it.cam.updateProjectionMatrix();
+        pr.render(it.sc,it.cam);
+      });
+      pr.setScissorTest(false);
+      if(window.__captureNext){window.__captured=cv.toDataURL('image/png');window.__captureNext=false;}
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return {refresh(){ ensure(); },items};
+})();
+
 animate();
 window.LENDAS3D={get G(){return G},startGame,spawnEnemy,gainXP,BOSSES,ENEMIES,HEROES,WEAPONS,buildEnv,PHASES,groundH,makeChar,animChar,preloadHero,makeHeroRig,setSel:(h,ph)=>{selHero=h;selPhase=ph;buildMenu();},makeOrbitFx,makePulseFx,makeProjFx,makeDashFx,makeCloudFx,makeTrailFx,scene,camera,renderer,
   get envStats(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
